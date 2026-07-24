@@ -6,6 +6,7 @@ import Header from "./components/Header";
 import DashboardStats from "./components/DashboardStats";
 import SearchBar from "./components/SearchBar";
 import FilterBar from "./components/FilterBar";
+import "./App.css";
 
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -59,7 +60,11 @@ const filteredTodos = todos.filter(todo => {
   return matchesSearch;
 });
   return (
-    <div className="app-container">
+    <>
+  <div className="bg-orb orb-1"></div>
+  <div className="bg-orb orb-2"></div>
+
+  <div className="app-container">
       <Header />
       <DashboardStats todos={todos}/>
       <SearchBar
@@ -77,6 +82,7 @@ const filteredTodos = todos.filter(todo => {
         toggleComplete={toggleComplete}
       />
 </div>
+</>
   );
 }
 
