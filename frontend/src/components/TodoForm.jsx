@@ -2,26 +2,101 @@ import { useState } from "react";
 
 function TodoForm({ addTodo }) {
 
-  const [title, setTitle] = useState("");
+  const [formData, setFormData] = useState({
+    title: "",
+    description: "",
+    priority: "Medium",
+    category: "General",
+    due_date: ""
+  });
+
+  const handleChange = (e) => {
+
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+
+  };
 
   const handleSubmit = (e) => {
+
     e.preventDefault();
 
-    addTodo(title);
+    addTodo(formData);
 
-    setTitle("");
+    setFormData({
+      title: "",
+      description: "",
+      priority: "Medium",
+      category: "General",
+      due_date: ""
+    });
+
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+
+    <form
+      className="task-form glass-card"
+      onSubmit={handleSubmit}
+    >
+
+      <h2>Create Task</h2>
+
       <input
-        value={title}
-        onChange={(e)=>setTitle(e.target.value)}
-        placeholder="Enter Todo"
+        name="title"
+        placeholder="Task title"
+        value={formData.title}
+        onChange={handleChange}
+        required
       />
 
-      <button>Add</button>
+      <textarea
+        name="description"
+        placeholder="Task description"
+        value={formData.description}
+        onChange={handleChange}
+      />
+
+      <select
+        name="priority"
+        value={formData.priority}
+        onChange={handleChange}
+      >
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
+
+      <select
+        name="category"
+        value={formData.category}
+        onChange={handleChange}
+      >
+        <option>General</option>
+        <option>Development</option>
+        <option>Work</option>
+        <option>Personal</option>
+        <option>Learning</option>
+      </select>
+
+      <input
+        type="date"
+        name="due_date"
+        value={formData.due_date}
+        onChange={handleChange}
+      />
+
+      <button
+        className="primary-btn"
+        type="submit"
+      >
+        Add Task
+      </button>
+
     </form>
+
   );
 }
 

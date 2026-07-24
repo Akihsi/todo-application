@@ -20,13 +20,15 @@ function App() {
 
   useEffect(() => {fetchTodos();}, []);
 
-  const addTodo = async (title) => {
-    await API.post("/todos", {
-      title,
-      completed: false
-    });
-    fetchTodos();
-  };
+const addTodo = async (taskData) => {
+
+  await API.post("/todos", {
+    ...taskData,
+    completed: false
+  });
+
+  fetchTodos();
+};
 
   const deleteTodo = async (id) => {
     await API.delete(`/todos/${id}`);
@@ -34,10 +36,10 @@ function App() {
   };
 
   const toggleComplete = async (todo) => {
-    await API.put(`/todos/${todo.id}`, {
-      title: todo.title,
-      completed: !todo.completed
-    });
+await API.put(`/todos/${todo.id}`, {
+  ...todo,
+  completed: !todo.completed
+});
     fetchTodos();
   };
 const filteredTodos = todos.filter(todo => {
