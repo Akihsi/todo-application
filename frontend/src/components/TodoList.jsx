@@ -6,8 +6,24 @@ function TodoList({
   toggleComplete
 }) {
 
+  if (todos.length === 0) {
+
+    return (
+      <div className="empty-state glass-card">
+
+        <h3>No Tasks Found</h3>
+
+        <p>
+          Create a task to get started.
+        </p>
+
+      </div>
+    );
+  }
+
   return (
-    <ul>
+
+    <div className="task-grid">
 
       {todos.map(todo => (
 
@@ -20,7 +36,8 @@ function TodoList({
 
       ))}
 
-    </ul>
+    </div>
+
   );
 }
 

@@ -59,27 +59,35 @@ function TodoForm({ addTodo }) {
         onChange={handleChange}
       />
 
-      <select
-        name="priority"
-        value={formData.priority}
-        onChange={handleChange}
-      >
-        <option>Low</option>
-        <option>Medium</option>
-        <option>High</option>
-      </select>
+<div className="form-group">
+  <label>Priority</label>
 
-      <select
-        name="category"
-        value={formData.category}
-        onChange={handleChange}
-      >
-        <option>General</option>
-        <option>Development</option>
-        <option>Work</option>
-        <option>Personal</option>
-        <option>Learning</option>
-      </select>
+  <select
+    name="priority"
+    value={formData.priority}
+    onChange={handleChange}
+  >
+    <option>Low</option>
+    <option>Medium</option>
+    <option>High</option>
+  </select>
+</div>
+
+<div className="form-group">
+  <label>Category</label>
+
+  <select
+    name="category"
+    value={formData.category}
+    onChange={handleChange}
+  >
+    <option>General</option>
+    <option>Development</option>
+    <option>Work</option>
+    <option>Personal</option>
+    <option>Learning</option>
+  </select>
+</div>
 
       <input
         type="date"
