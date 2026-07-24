@@ -3,6 +3,9 @@ from app.database import todo_collection
 from app.schemas import Todo
 from app.models import todo_helper
 from bson import ObjectId
+from datetime import datetime
+from fastapi import HTTPException
+from bson.errors import InvalidId
 
 router = APIRouter()
 
@@ -11,13 +14,10 @@ router = APIRouter()
 @router.post("/")
 async def create_todo(todo: Todo):
 
-    result = await todo_collection.insert_one(
-        todo.dict()
-    )
-
-    created = await todo_collection.find_one(
-        {"_id": result.inserted_id}
-    )
+    todo_data = todo.dict()
+    todo_data["created_at"] = datetime.utcnow().isoformat()
+    result = await todo_collection.insert_one(todo_data)
+    created = await todo_collection.find_one({"_id": result.inserted_id})
 
     return todo_helper(created)
 
@@ -37,9 +37,23 @@ async def get_todos():
 @router.get("/{id}")
 async def get_todo(id: str):
 
+    try:
+        object_id = ObjectId(id)
+    except InvalidId:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid Todo ID"
+        )
+
     todo = await todo_collection.find_one(
-        {"_id": ObjectId(id)}
+        {"_id": object_id}
     )
+
+    if not todo:
+        raise HTTPException(
+            status_code=404,
+            detail="Todo not found"
+        )
 
     return todo_helper(todo)
 
