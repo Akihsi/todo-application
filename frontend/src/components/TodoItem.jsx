@@ -5,34 +5,24 @@ function TodoItem({
 }) {
 
   const priorityClass =
-    `priority ${todo.priority.toLowerCase()}`;
-
+  `priority priority-${todo.priority.toLowerCase()}`;
+  const formattedDate =
+  todo.due_date
+    ? new Date(todo.due_date)
+        .toLocaleDateString()
+    : null;
   return (
-
     <div className="task-card">
-
+      
       <div className="task-header">
-
-        <h3
-          className={
-            todo.completed
-              ? "completed-task"
-              : ""
-          }
-        >
-          {todo.title}
-        </h3>
-
+        <h3 className={todo.completed ? "completed-task" : ""}>{todo.title}</h3>
       </div>
 
       {todo.description && (
-        <p className="task-description">
-          {todo.description}
-        </p>
+        <p className="task-description">{todo.description}</p>
       )}
 
       <div className="task-meta">
-
         <span className={priorityClass}>
           {todo.priority}
         </span>
@@ -40,41 +30,25 @@ function TodoItem({
         <span className="category-badge">
           {todo.category}
         </span>
-
       </div>
 
       {todo.due_date && (
         <p className="due-date">
-          Due: {todo.due_date}
-        </p>
+  Due: {formattedDate}
+</p>
       )}
 
       <div className="task-actions">
 
-        <button
-          className="complete-btn"
-          onClick={() =>
-            toggleComplete(todo)
-          }
-        >
-          {todo.completed
-            ? "Undo"
-            : "Complete"}
+        <button className="complete-btn" onClick={() => toggleComplete(todo)}>
+          {todo.completed ? "Undo" : "Complete"}
         </button>
 
-        <button
-          className="delete-btn"
-          onClick={() =>
-            deleteTodo(todo.id)
-          }
-        >
+        <button className="delete-btn" onClick={() => deleteTodo(todo.id)}>
           Delete
         </button>
-
       </div>
-
     </div>
-
   );
 }
 

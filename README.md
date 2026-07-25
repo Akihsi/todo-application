@@ -1,4 +1,4 @@
-##TODO APPLICATION
+## TODO APPLICATION
 ```
 TODO
 ├─ README.md
@@ -38,4 +38,29 @@ TODO
    │     └─ api.js
    └─ vite.config.js
 
+```
+
+### how to run
+```
+mkdir todo-app
+cd todo-app
+
+mkdir backend
+mkdir frontend
+
+cd frontend
+
+npm create vite@latest . -- --template react
+
+npm install
+npm install axios
+```
+```
+# Terminal 1
+cd backend
+uvicorn app.main:app --reload
+
+# Terminal 2
+cd frontend
+npm run dev
 ```

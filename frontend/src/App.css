@@ -176,9 +176,7 @@ input::placeholder {
 .task-form {
   width: 100%;
   max-width: 900px;
-
   padding: 30px;
-
   margin: 0 auto 40px auto;
 }
 .todo-item, 
@@ -255,9 +253,7 @@ input::placeholder {
   min-height: 48px;
 }
 .task-meta {
-
   display: flex;
-
   flex-wrap: wrap;
 
   gap: 10px;
@@ -413,3 +409,62 @@ select option {
   background: #111827;
   color: white;
 }
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.primary-btn {
+
+  width: 100%;
+
+  padding: 16px;
+
+  border: none;
+
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #8b5cf6,
+      #6366f1
+    );
+
+  color: white;
+
+  font-weight: 600;
+
+  font-size: 1rem;
+
+  cursor: pointer;
+}
+.task-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fill,
+    minmax(380px, 1fr));
+
+  gap: 24px;
+}
+.content-section {
+
+  width: 100%;
+
+  padding: 30px;
+
+  margin-bottom: 30px;
+}
+.section-title {
+
+  margin-bottom: 24px;
+
+  font-size: 1.4rem;
+
+  font-weight: 700;
+}
+.priority-low {}
+.priority-medium {}
+.priority-high {}

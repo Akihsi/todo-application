@@ -36,28 +36,15 @@ function TodoForm({ addTodo }) {
   };
 
   return (
+<div className="content-section glass-card">
 
-    <form
-      className="task-form glass-card"
-      onSubmit={handleSubmit}
-    >
+    <form className="task-form" onSubmit={handleSubmit}>
 
       <h2>Create Task</h2>
 
-      <input
-        name="title"
-        placeholder="Task title"
-        value={formData.title}
-        onChange={handleChange}
-        required
-      />
-
-      <textarea
-        name="description"
-        placeholder="Task description"
-        value={formData.description}
-        onChange={handleChange}
-      />
+      <input name="title" placeholder="Task title" value={formData.title} onChange={handleChange} required/>
+      <textarea name="description" placeholder="Task description" value={formData.description} onChange={handleChange}/>
+<div className="form-row">
 
 <div className="form-group">
   <label>Priority</label>
@@ -88,14 +75,16 @@ function TodoForm({ addTodo }) {
     <option>Learning</option>
   </select>
 </div>
-
+</div>
+<div className="form-group">
+  <label>Due Date</label>
       <input
         type="date"
         name="due_date"
         value={formData.due_date}
         onChange={handleChange}
       />
-
+</div>
       <button
         className="primary-btn"
         type="submit"
@@ -104,7 +93,7 @@ function TodoForm({ addTodo }) {
       </button>
 
     </form>
-
+</div>
   );
 }
 

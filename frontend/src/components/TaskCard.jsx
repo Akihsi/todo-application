@@ -6,13 +6,15 @@ function TaskCard({
 
   return (
     <div className="task-card">
+<div className="task-content">
 
       <h3>{todo.title}</h3>
       <p>{todo.description}</p>
       <span>{todo.priority}</span>
       <span>{todo.category}</span>
+</div>
 
-      <div>
+  <div className="task-actions">
 
         <button onClick={() => toggleComplete(todo)}>
           {todo.completed ? "Undo" : "Complete"}
